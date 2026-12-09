@@ -1,0 +1,33 @@
+# Node / Angular
+node_modules/
+dist/
+.angular/cache/
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars
+!terraform.tfvars.example
+override.tf
+override.tf.json
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Angular / .NET generated output
+frontend/.angular/
+frontend/dist/
+backend/**/bin/
+backend/**/obj/
