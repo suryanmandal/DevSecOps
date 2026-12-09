@@ -25,13 +25,14 @@ ChargeOps helps small EV charging operators monitor charger availability and coo
 - Created the ASP.NET Core .NET 10 API project and solution, with liveness/readiness routes.
 - Added local PostgreSQL Docker Compose configuration and a frontend development proxy for `/api`.
 - Replaced the Angular placeholder with a responsive ChargeOps dashboard using visibly labeled static demo data.
+- Added Angular SSR routes for Overview, Stations, and Incidents, with shared sample data and local search/status filters.
 
 ## Current status
 
 - Current project task: application foundation.
 - Most recently updated progress record: `requirements/Memory.md`.
 - Current phase: Phase 1 — Authentication and organization foundation (scaffolding started; authentication is not implemented).
-- Not yet implemented: authentication, PostgreSQL schema/migrations or API integration, connected dashboard workflows, CI workflows, AWS resources, or deployment.
+- Not yet implemented: authentication, PostgreSQL schema/migrations or API integration, incident create/update actions, CI workflows, AWS resources, or deployment.
 - Verification: scaffolds and file structure reviewed; application tests/build and cloud deployment were not run or performed.
 
 ## Decisions still open

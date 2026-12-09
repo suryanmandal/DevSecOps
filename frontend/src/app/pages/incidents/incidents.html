@@ -1,0 +1,49 @@
+<div class="page-wrap">
+  <section class="page-heading">
+    <div><p class="eyebrow">MAINTENANCE WORKFLOW</p><h1>Incidents</h1><p class="subtitle">Track service issues from first report through resolution.</p></div>
+    <span class="prototype-note">Queue prototype</span>
+  </section>
+
+  <section class="incident-summary" aria-label="Incident summary">
+    <article class="summary-card total"><span class="summary-icon">◷</span><div><strong>{{ activeCount }}</strong><span>Active incidents</span></div></article>
+    <article class="summary-card open"><span class="summary-icon">!</span><div><strong>{{ openCount }}</strong><span>Open</span></div></article>
+    <article class="summary-card progress"><span class="summary-icon">↻</span><div><strong>{{ progressCount }}</strong><span>In progress</span></div></article>
+    <article class="summary-card resolved"><span class="summary-icon">✓</span><div><strong>{{ resolvedCount }}</strong><span>Recently resolved</span></div></article>
+  </section>
+
+  <section class="incidents-panel">
+    <div class="list-toolbar">
+      <div><h2>Incident queue <span>{{ filteredIncidents().length }}</span></h2><p>Latest maintenance reports across your network</p></div>
+      <div class="filters">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search incidents" aria-label="Search incidents" (input)="updateSearch($event)"></label>
+        <label class="visually-hidden" for="incident-status">Filter incidents by status</label>
+        <select id="incident-status" (change)="updateStatus($event)">
+          @for (status of statusOptions; track status) { <option [value]="status">{{ status }}</option> }
+        </select>
+      </div>
+    </div>
+
+    @if (filteredIncidents().length > 0) {
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Incident</th><th scope="col">Station</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Assigned to</th><th scope="col">Reported</th></tr></thead>
+          <tbody>
+            @for (incident of filteredIncidents(); track incident.id) {
+              <tr>
+                <td><div class="incident-cell"><span class="severity-mark" [class]="'severity-mark ' + severityClass(incident.severity)"></span><div><strong>{{ incident.title }}</strong><small>{{ incident.id }}</small></div></div></td>
+                <td><span class="station-cell">{{ incident.stationName }}</span><small class="station-id">{{ incident.stationId }}</small></td>
+                <td><span class="priority-pill" [class]="'priority-pill ' + severityClass(incident.severity)"><i></i>{{ incident.severity }}</span></td>
+                <td><span class="state-pill" [class]="'state-pill ' + statusClass(incident.status)">{{ incident.status }}</span></td>
+                <td><div class="assignee-cell"><span class="assignee-avatar">{{ incident.initials }}</span>{{ incident.assignee }}</div></td>
+                <td class="age-cell">{{ incident.age }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state"><span aria-hidden="true">⌕</span><h3>No incidents match</h3><p>Try another search term or status.</p></div>
+    }
+    <p class="demo-caption">Incident records are sample data. Assignment and status updates are not connected yet.</p>
+  </section>
+</div>

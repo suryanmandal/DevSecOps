@@ -1,0 +1,42 @@
+<div class="page-wrap">
+  <section class="page-heading">
+    <div><p class="eyebrow">NETWORK MANAGEMENT</p><h1>Stations</h1><p class="subtitle">Monitor charger availability across your locations.</p></div>
+    <span class="prototype-note">Inventory prototype</span>
+  </section>
+
+  <section class="station-summary" aria-label="Station summary">
+    <article><span class="summary-icon teal">⌖</span><div><strong>{{ stations.length }}</strong><span>Locations</span></div></article>
+    <article><span class="summary-icon green">✓</span><div><strong>{{ availableChargers }}<small>/{{ totalChargers }}</small></strong><span>Chargers available</span></div></article>
+    <article><span class="summary-icon amber">!</span><div><strong>{{ needsAttention }}</strong><span>Locations need attention</span></div></article>
+  </section>
+
+  <section class="station-panel">
+    <div class="list-toolbar">
+      <div><h2>All stations <span>{{ filteredStations().length }}</span></h2><p>Sample network locations</p></div>
+      <div class="filters">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search stations" aria-label="Search stations" (input)="updateSearch($event)"></label>
+        <label class="visually-hidden" for="station-status">Filter by availability</label>
+        <select id="station-status" (change)="updateFilter($event)"><option value="all">All statuses</option><option value="attention">Needs attention</option><option value="online">All online</option></select>
+      </div>
+    </div>
+
+    @if (filteredStations().length > 0) {
+      <div class="station-grid">
+        @for (station of filteredStations(); track station.id) {
+          <article class="station-card">
+            <div class="card-top"><span class="station-symbol" aria-hidden="true">⌖</span><span class="status-pill" [class.online]="station.availableChargers === station.totalChargers" [class.attention]="station.availableChargers < station.totalChargers"><i></i>{{ station.availableChargers === station.totalChargers ? 'All online' : 'Needs attention' }}</span></div>
+            <p class="station-id">{{ station.id }}</p>
+            <h3>{{ station.name }}</h3>
+            <p class="address">{{ station.address }}<br>{{ station.city }}</p>
+            <div class="charger-stat"><div><strong>{{ station.availableChargers }} <span>of {{ station.totalChargers }}</span></strong><span>chargers available</span></div><b>{{ availability(station) }}%</b></div>
+            <div class="progress-track" role="progressbar" [attr.aria-valuenow]="availability(station)" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="station.name + ' availability'"><span [style.width.%]="availability(station)" [class.low]="availability(station) < 100"></span></div>
+            <div class="card-footer"><span>{{ station.updated }}</span><a routerLink="/incidents">View incidents <span aria-hidden="true">→</span></a></div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty-state"><span aria-hidden="true">⌕</span><h3>No stations found</h3><p>Try a different name or availability filter.</p></div>
+    }
+    <p class="demo-caption">Station and charger availability shown here is sample data.</p>
+  </section>
+</div>

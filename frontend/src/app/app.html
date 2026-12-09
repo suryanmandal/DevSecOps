@@ -1,48 +1,40 @@
 <div class="workspace">
   <aside class="sidebar" aria-label="Main navigation">
-    <a class="brand" href="/" aria-label="ChargeOps home"><span class="brand-mark" aria-hidden="true">C</span><span>charge<span>ops</span></span></a>
-    <div class="workspace-label">WORKSPACE</div>
+    <a class="brand" routerLink="/overview" aria-label="ChargeOps home">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>charge<span>ops</span></span>
+    </a>
+
+    <p class="workspace-label">WORKSPACE</p>
     <nav class="primary-nav">
-      <a class="nav-item active" href="#overview" aria-current="page"><span aria-hidden="true">▦</span> Overview</a>
-      <a class="nav-item" href="#stations"><span aria-hidden="true">⌁</span> Stations</a>
-      <a class="nav-item" href="#incidents"><span aria-hidden="true">◷</span> Incidents <small>4</small></a>
+      <a class="nav-item" routerLink="/overview" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <span class="nav-symbol" aria-hidden="true">▦</span> Overview
+      </a>
+      <a class="nav-item" routerLink="/stations" routerLinkActive="active">
+        <span class="nav-symbol" aria-hidden="true">⌁</span> Stations
+      </a>
+      <a class="nav-item" routerLink="/incidents" routerLinkActive="active">
+        <span class="nav-symbol" aria-hidden="true">◷</span> Incidents
+        <span class="nav-count">{{ activeIncidentCount }}</span>
+      </a>
     </nav>
-    <div class="sidebar-bottom"><div class="org-avatar">G</div><div class="org-copy"><strong>Greenway Charge</strong><span>Operations team</span></div><span class="org-menu">···</span></div>
+
+    <div class="sidebar-bottom">
+      <div class="org-avatar" aria-hidden="true">G</div>
+      <div class="org-copy"><strong>Greenway Charge</strong><span>Operations team</span></div>
+      <span class="org-menu" aria-hidden="true">···</span>
+    </div>
   </aside>
 
-  <main class="main-content" id="overview">
-    <header class="topbar"><div class="breadcrumb">Operations <span>/</span> Overview</div><div class="topbar-actions"><span class="demo-badge"><i></i> DEMO DATA</span><button class="icon-button" type="button" aria-label="Notifications">♧<i></i></button><div class="user-avatar" aria-label="Signed in as Alex Morgan">AM</div></div></header>
-    <div class="page-wrap">
-      <section class="page-heading"><div><p class="eyebrow">THURSDAY, DECEMBER 10, 2026</p><h1>Good morning, Alex <span aria-hidden="true">✳</span></h1><p class="subtitle">Here’s what’s happening across your charging network.</p></div><button class="primary-button" type="button"><span aria-hidden="true">＋</span> Report an issue</button></section>
-
-      <section class="metrics" aria-label="Network summary">
-        @for (metric of metrics; track metric.label) {
-          <article class="metric-card"><div class="metric-top"><span>{{ metric.label }}</span><span class="metric-icon" [class]="'metric-icon ' + metric.tone">{{ metric.icon }}</span></div><div class="metric-value">{{ metric.value }}<span>{{ metric.unit }}</span></div><div class="metric-foot" [class]="'metric-foot ' + metric.tone">{{ metric.note }}</div></article>
-        }
-      </section>
-
-      <section class="content-grid">
-        <article class="panel stations-panel" id="stations">
-          <div class="panel-heading"><div><h2>Station availability</h2><p>Status overview across your locations</p></div><button class="text-button" type="button">View all stations <span>→</span></button></div>
-          <div class="availability-summary"><div class="availability-number">92<span>%</span></div><div class="availability-copy"><strong>Network availability</strong><span>Across 3 locations</span></div><div class="availability-legend"><span><i class="dot online"></i> Available <b>22</b></span><span><i class="dot offline"></i> Offline <b>2</b></span></div></div>
-          <div class="station-list">
-            @for (station of stations; track station.name) {
-              <div class="station-row"><div class="station-symbol" aria-hidden="true">⌖</div><div class="station-name"><strong>{{ station.name }}</strong><span>{{ station.address }}</span></div><div class="station-chargers"><strong>{{ station.available }}/{{ station.total }}</strong><span>chargers</span></div><span class="status-pill" [class]="station.statusClass"><i></i>{{ station.status }}</span></div>
-            }
-          </div>
-        </article>
-
-        <article class="panel incidents-panel" id="incidents">
-          <div class="panel-heading"><div><h2>Open incidents <span class="heading-count">4</span></h2><p>Issues that need attention</p></div><button class="more-button" type="button" aria-label="More incident options">···</button></div>
-          <div class="incident-list">
-            @for (incident of incidents; track incident.id) {
-              <div class="incident-row"><span class="severity-mark" [class]="incident.severityClass" aria-hidden="true"></span><div class="incident-info"><div><strong>{{ incident.title }}</strong><span class="incident-id">{{ incident.id }}</span></div><span>{{ incident.station }} · {{ incident.age }}</span></div><div class="assignee" [attr.aria-label]="'Assigned to ' + incident.assignee">{{ incident.initials }}</div></div>
-            }
-          </div>
-          <button class="all-incidents" type="button">View incident queue <span>→</span></button>
-        </article>
-      </section>
-      <footer class="page-footer"><span>ChargeOps <b>·</b> Operations workspace</span><span>Status data is simulated for this demo</span></footer>
-    </div>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="breadcrumb">Greenway Charge <span>/</span> Operations</div>
+      <div class="topbar-actions">
+        <span class="demo-badge"><i></i> DEMO DATA</span>
+        <button class="icon-button" type="button" aria-label="Notifications">♧<i></i></button>
+        <div class="user-avatar" aria-label="Demo user Alex Morgan">AM</div>
+      </div>
+    </header>
+    <router-outlet />
   </main>
 </div>

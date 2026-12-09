@@ -25,7 +25,7 @@ This is an active portfolio project. The current code includes an Angular SSR da
 
 | Available now | Planned next |
 | --- | --- |
-| Responsive ChargeOps dashboard prototype | Sign-in, organizations, and role-based access |
+| Overview, Stations, and Incidents prototype pages | Sign-in, organizations, and role-based access |
 | ASP.NET Core health endpoints | Sites, chargers, incidents, and PostgreSQL persistence |
 | Local PostgreSQL via Docker Compose | Automated build, tests, and security checks |
 | API and product requirements | AWS deployment, observability, and rollback exercise |
@@ -87,7 +87,13 @@ npm ci
 npm start
 ```
 
-Open `http://localhost:4200`. The development server proxies `/api` to the local API. Current dashboard content remains sample data.
+Open these Angular SSR routes:
+
+- `http://localhost:4200/overview`
+- `http://localhost:4200/stations`
+- `http://localhost:4200/incidents`
+
+The development server proxies `/api` to the local API. All page content remains sample data; filters work locally, while create/update actions and API integration are planned.
 
 ## Repository map
 

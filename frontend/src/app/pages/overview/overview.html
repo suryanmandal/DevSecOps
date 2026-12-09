@@ -1,0 +1,40 @@
+<div class="page-wrap">
+  <section class="page-heading">
+    <div>
+      <p class="eyebrow">THURSDAY, DECEMBER 10, 2026</p>
+      <h1>Good morning, Alex <span aria-hidden="true">✳</span></h1>
+      <p class="subtitle">Here’s what’s happening across your charging network.</p>
+    </div>
+    <span class="prototype-note">Overview prototype</span>
+  </section>
+
+  <section class="metrics" aria-label="Network summary">
+    <article class="metric-card"><div class="metric-top"><span>Total chargers</span><span class="metric-icon blue">⌁</span></div><div class="metric-value">{{ totalChargers }}</div><div class="metric-foot">Across {{ stations.length }} stations</div></article>
+    <article class="metric-card"><div class="metric-top"><span>Available now</span><span class="metric-icon green">✓</span></div><div class="metric-value">{{ availableChargers }}</div><div class="metric-foot green">{{ availability() }}% of network</div></article>
+    <article class="metric-card"><div class="metric-top"><span>Active incidents</span><span class="metric-icon amber">!</span></div><div class="metric-value">{{ activeIncidents.length }}</div><div class="metric-foot amber">2 need attention</div></article>
+    <article class="metric-card"><div class="metric-top"><span>Avg. resolution</span><span class="metric-icon violet">↗</span></div><div class="metric-value">2.4<span>h</span></div><div class="metric-foot violet">Demo metric</div></article>
+  </section>
+
+  <section class="content-grid">
+    <article class="panel stations-panel">
+      <div class="panel-heading"><div><h2>Station availability</h2><p>Status overview across your locations</p></div><a class="text-link" routerLink="/stations">All stations <span aria-hidden="true">→</span></a></div>
+      <div class="availability-summary"><div class="availability-number">{{ availability() }}<span>%</span></div><div class="availability-copy"><strong>Network availability</strong><span>Across {{ stations.length }} locations</span></div><div class="availability-legend"><span><i class="dot online"></i> Available <b>{{ availableChargers }}</b></span><span><i class="dot offline"></i> Offline <b>{{ offlineChargers }}</b></span></div></div>
+      <div class="station-list">
+        @for (station of stations; track station.id) {
+          <div class="station-row"><div class="station-symbol" aria-hidden="true">⌖</div><div class="station-name"><strong>{{ station.name }}</strong><span>{{ station.address }} · {{ station.city }}</span></div><div class="station-chargers"><strong>{{ station.availableChargers }}/{{ station.totalChargers }}</strong><span>available</span></div><span class="status-pill" [class.good]="station.availableChargers === station.totalChargers" [class.warning]="station.availableChargers < station.totalChargers"><i></i>{{ station.availableChargers === station.totalChargers ? 'All online' : 'Needs attention' }}</span></div>
+        }
+      </div>
+    </article>
+
+    <article class="panel incidents-panel">
+      <div class="panel-heading"><div><h2>Active incidents <span class="heading-count">{{ activeIncidents.length }}</span></h2><p>Issues that need attention</p></div><a class="text-link" routerLink="/incidents">View queue <span aria-hidden="true">→</span></a></div>
+      <div class="incident-list">
+        @for (incident of activeIncidents.slice(0, 4); track incident.id) {
+          <div class="incident-row"><span class="severity-mark" [class.critical]="incident.severity === 'Critical'" [class.medium]="incident.severity === 'High'" [class.low]="incident.severity === 'Normal'" aria-hidden="true"></span><div class="incident-info"><div><strong>{{ incident.title }}</strong><span class="incident-id">{{ incident.id }}</span></div><span>{{ incident.stationName }} · {{ incident.age }}</span></div><div class="assignee" [attr.aria-label]="'Assigned to ' + incident.assignee">{{ incident.initials }}</div></div>
+        }
+      </div>
+      <a class="all-incidents" routerLink="/incidents">Open incident queue <span aria-hidden="true">→</span></a>
+    </article>
+  </section>
+  <footer class="page-footer"><span>ChargeOps <b>·</b> Operations workspace</span><span>All status and metrics shown are sample data</span></footer>
+</div>
