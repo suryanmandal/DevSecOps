@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+**/.angular
+**/bin
+**/obj
+**/.terraform
+**/*.tfstate
+**/*.tfstate.*
+**/npm-debug.log

@@ -26,14 +26,16 @@ ChargeOps helps small EV charging operators monitor charger availability and coo
 - Added local PostgreSQL Docker Compose configuration and a frontend development proxy for `/api`.
 - Replaced the Angular placeholder with a responsive ChargeOps dashboard using visibly labeled static demo data.
 - Added Angular SSR routes for Overview, Stations, and Incidents, with shared sample data and local search/status filters.
+- Added a Render Blueprint with Docker-based frontend and .NET API services in Singapore, plus a step-by-step hosting guide.
+- Added multi-stage Dockerfiles for the Angular SSR frontend and ASP.NET Core API.
 
 ## Current status
 
 - Current project task: application foundation.
 - Most recently updated progress record: `requirements/Memory.md`.
 - Current phase: Phase 1 — Authentication and organization foundation (scaffolding started; authentication is not implemented).
-- Not yet implemented: authentication, PostgreSQL schema/migrations or API integration, incident create/update actions, CI workflows, AWS resources, or deployment.
-- Verification: scaffolds and file structure reviewed; application tests/build and cloud deployment were not run or performed.
+- Not yet implemented: authentication, PostgreSQL schema/migrations or API integration, incident create/update actions, CI workflows, AWS resources, or live Render deployment.
+- Verification: Angular production build and .NET solution build succeeded. Angular emitted component-style budget warnings. Docker builds could not run because Docker Desktop's engine is not active. No live Render deployment was performed.
 
 ## Decisions still open
 

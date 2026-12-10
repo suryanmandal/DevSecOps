@@ -75,9 +75,20 @@ sequenceDiagram
 
 For the MVP, the requirements select ASP.NET Core Identity with secure cookie sessions and antiforgery protection on state-changing requests. Every data query must be scoped to the authenticated user's organization. Resource identifiers are never authorization credentials.
 
-## Target AWS deployment
+## Render deployment for the current demo
 
-The following diagram describes a future portfolio deployment. These AWS resources are not currently provisioned or fully defined in Terraform.
+The repository's [`render.yaml`](../render.yaml) defines two free web services in the Singapore region:
+
+- `chargeops-web` builds the Angular SSR Dockerfile and serves the three demo routes.
+- `chargeops-api` builds the ASP.NET Core Dockerfile and exposes its liveness/readiness endpoints.
+
+Both services are independently public and may sleep after inactivity under Render's free plan. The web UI does not call the API yet, and the API does not read/write PostgreSQL. The local Compose database is only a development service. No database is defined in the Render Blueprint because adding an unused free database would create a 30-day data expiry without adding functionality.
+
+Follow the [Render deployment guide](render-deployment.md) for setup steps and free-tier limitations.
+
+## Optional AWS deployment direction
+
+The following diagram describes a possible future portfolio deployment if AWS becomes useful for demonstrating cloud infrastructure. These AWS resources are not currently provisioned or fully defined in Terraform.
 
 ```mermaid
 flowchart LR

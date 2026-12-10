@@ -9,7 +9,7 @@ An operations workspace for small EV charging providers to spot charger issues, 
 ![Angular SSR](https://img.shields.io/badge/Angular-SSR-DD0031?style=for-the-badge&logo=angular&logoColor=white)
 ![ASP.NET Core](https://img.shields.io/badge/C%23-.NET%2010-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-Terraform%20roadmap-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+![Render](https://img.shields.io/badge/Render-deployment%20ready-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 
 </div>
 
@@ -27,7 +27,7 @@ This is an active portfolio project. The current code includes an Angular SSR da
 | --- | --- |
 | Overview, Stations, and Incidents prototype pages | Sign-in, organizations, and role-based access |
 | ASP.NET Core health endpoints | Sites, chargers, incidents, and PostgreSQL persistence |
-| Local PostgreSQL via Docker Compose | Automated build, tests, and security checks |
+| Render Blueprint for frontend and API | Automated build, tests, and security checks |
 | API and product requirements | AWS deployment, observability, and rollback exercise |
 
 ## Product at a glance
@@ -46,7 +46,8 @@ flowchart LR
     U[Operator] -->|HTTPS| WEB[Angular SSR]
     WEB -->|/api/v1| API[ASP.NET Core API]
     API --> DB[(PostgreSQL)]
-    CI[GitHub Actions<br/>planned] -. build and deploy .-> AWS[AWS ECS Fargate<br/>planned]
+    RENDER[Render Blueprint<br/>configured] -. deploys .-> WEB
+    RENDER -. deploys .-> API
 ```
 
 The current architecture and deployment direction are documented in [docs/architecture.md](docs/architecture.md). Product and implementation requirements live in [requirements/](requirements/).
@@ -106,6 +107,10 @@ docs/architecture.md          System boundaries and AWS deployment direction
 docs/operations.md            Cost and operations notes
 docker-compose.yml             Local PostgreSQL service
 ```
+
+## Deploy the current demo
+
+Render configuration is in [`render.yaml`](render.yaml). Follow the [step-by-step Render deployment guide](docs/render-deployment.md). The Blueprint deploys the current Angular SSR frontend and .NET API as two free web services. It does not create a database: the API has no application data endpoints and is not connected to PostgreSQL yet. The dashboard still displays bundled sample data.
 
 ## Delivery roadmap
 

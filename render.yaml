@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: chargeops-api
+    runtime: docker
+    branch: main
+    region: singapore
+    plan: free
+    dockerfilePath: ./backend/src/ChargeOps.Api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health/ready
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://+:10000
+
+  - type: web
+    name: chargeops-web
+    runtime: docker
+    branch: main
+    region: singapore
+    plan: free
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /overview
