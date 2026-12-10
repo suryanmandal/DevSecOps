@@ -23,3 +23,6 @@ services:
     dockerfilePath: ./frontend/Dockerfile
     dockerContext: .
     healthCheckPath: /overview
+    envVars:
+      - key: NG_TRUST_PROXY_HEADERS
+        value: x-forwarded-proto
